@@ -1,0 +1,16 @@
+# Raw Kaggle data - large, not used by the app directly, re-downloadable from the Kaggle link in README
+raw_data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# CatBoost training logs (auto-generated on every training run)
+catboost_info/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
