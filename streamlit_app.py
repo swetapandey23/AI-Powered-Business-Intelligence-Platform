@@ -493,13 +493,14 @@ elif page == "Reports":
 
     if st.button("Generate PDF Report", type="primary"):
         from fpdf import FPDF
+        from fpdf.enums import XPos, YPos
 
         pdf = FPDF()
         pdf.add_page()
         pdf.set_font("Helvetica", "B", 16)
-        pdf.cell(0, 10, "Retail Business Intelligence - Summary Report", ln=True)
+        pdf.cell(0, 10, "Retail Business Intelligence - Summary Report", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.set_font("Helvetica", "", 10)
-        pdf.cell(0, 6, "Source: Olist Brazilian E-Commerce Dataset (2016-2018)", ln=True)
+        pdf.cell(0, 6, "Source: Olist Brazilian E-Commerce Dataset (2016-2018)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.ln(4)
 
         sections = [
@@ -525,10 +526,12 @@ elif page == "Reports":
             ]),
         ]
         for title, lines in sections:
+            pdf.set_x(10)
             pdf.set_font("Helvetica", "B", 12)
-            pdf.cell(0, 8, title, ln=True)
+            pdf.cell(0, 8, title, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
             pdf.set_font("Helvetica", "", 10)
             for line in lines:
+                pdf.set_x(10)
                 pdf.multi_cell(0, 6, f"- {line}")
             pdf.ln(2)
 
